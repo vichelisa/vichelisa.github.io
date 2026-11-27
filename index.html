@@ -5,19 +5,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Vichelisa</title>
-  <meta name="description" content="Haz tu pedido en Vichelisa: ChocoBombas, Cuchareables, Cup Cake y Mini Donas.">
+  <meta name="description" content="Vichelisa: ChocoBombas, Cuchareables, Cup Cakes y Mini Donas. Arma tu pedido y compártelo por WhatsApp.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Vichelisa | ChocoBombas y dulces">
-  <meta property="og:description" content="Arma tu pedido con amor y compártelo por WhatsApp.">
-  <meta property="og:image" content="https://TU-DOMINIO.com/vichelisa-logo.png">
-  <meta property="og:image:secure_url" content="https://TU-DOMINIO.com/vichelisa-logo.png">
+  <meta property="og:site_name" content="Vichelisa">
+  <meta property="og:title" content="Vichelisa | Un toque dulce en tus días">
+  <meta property="og:description" content="Conoce nuestros productos y arma tu pedido especial.">
+  <meta property="og:url" content="https://vichelisa.github.io/">
+  <meta property="og:image" content="https://vichelisa.github.io/vichelisa-logo.png">
+  <meta property="og:image:secure_url" content="https://vichelisa.github.io/vichelisa-logo.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1536">
   <meta property="og:image:height" content="1024">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Vichelisa | ChocoBombas y dulces">
-  <meta name="twitter:description" content="Arma tu pedido con amor y compártelo por WhatsApp.">
-  <meta name="twitter:image" content="https://TU-DOMINIO.com/vichelisa-logo.png">
+  <meta name="twitter:title" content="Vichelisa | Un toque dulce en tus días">
+  <meta name="twitter:description" content="ChocoBombas, Cuchareables, Cup Cakes y Mini Donas.">
+  <meta name="twitter:image" content="https://vichelisa.github.io/vichelisa-logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;800&display=swap"
     rel="stylesheet">
   <style>
@@ -852,25 +854,25 @@
     var NAV = ["Decoración navideña", "Evento especial"];
     var PRODUCTS = [
       {
-        id: "choco", icon: "\u{1F36B}", name: "ChocoBombas", fields: [
+        id: "choco", icon: "🍫", name: "ChocoBombas", fields: [
           {k: "Cobertura", o: ["Chocolate blanco", "Chocolate negro", "Decoración especial navideña"]},
           {k: "Relleno", o: ["Milo", "Capuchino vainilla", "Cocoa sin azúcar", "Chocolate de Baileys sin alcohol"]},
           {k: "Topping", o: ["Oreo", "Masmelos", "M&M"]},
           {k: "Cantidad", qty: 1}]
       },
       {
-        id: "dona", icon: "\u{1F369}", name: "Mini Donas", fields: [
+        id: "dona", icon: "🍩", name: "Mini Donas", fields: [
           {k: "Cantidad", qty: 1},
           {k: "Decoración", o: NAV, ev: 1}]
       },
       {
-        id: "cup", icon: "\u{1F9C1}", name: "Cup Cake", fields: [
+        id: "cup", icon: "🧁", name: "Cup Cake", fields: [
           {k: "Sabor de la torta", o: ["Vainilla", "Chocolate", "Naranja"]},
           {k: "Cantidad", qty: 1},
           {k: "Decoración", o: ["Temporada navideña", "Evento especial"], ev: 1}]
       },
       {
-        id: "cuch", icon: "\u{1F944}", name: "Cuchareables", fields: [
+        id: "cuch", icon: "🥄", name: "Cuchareables", fields: [
           {k: "Sabor", o: ["Milo", "Maracuyá", "Oblea", "Mora", "Limón", "Arequipe"]},
           {k: "Cantidad", qty: 1}]
       }
@@ -937,18 +939,11 @@
       var pago = $("pago").value;
       if (!nom || !dir || !fec || !pago) {e.textContent = "Completa tu nombre, dirección, fecha y método de pago."; return }
       e.textContent = "";
-      var m = "\u{1F384} *Pedido Vichelisa*\n\n";
-      cart.forEach(function (c, i) {
-        m += (i + 1) + ". " + c.icon + " " + c.qty + " × *" + c.name + "*\n";
-        m += "   " + c.lines.join("\n   ") + "\n";
-      });
-      m += "\n\u{1F464} Nombre: " + nom;
-      if (tel) m += "\n\u{1F4DE} Teléfono: " + tel;
-      m += "\n\u{1F4CD} Dirección: " + dir;
-      m += "\n\u{1F4C5} Para el: " + fec.split("-").reverse().join("/");
-      if ($("hor").value) m += " a las " + $("hor").value;
-      if ($("obs").value.trim()) m += "\n\u{1F4DD} Comentarios: " + $("obs").value.trim();
-      m += "\n\u{1F4B3} Método de pago: " + pago;
+      var m = "🎄 *Pedido Vichelisa*\n\n";
+      cart.forEach(function (c, i) {m += (i + 1) + ". " + c.icon + " " + c.qty + " × *" + c.name + "*\n   " + c.lines.join("\n   ") + "\n"});
+      m += "\n👤 Nombre: " + nom + (tel ? "\n📞 Teléfono: " + tel : "") + "\n📍 Dirección: " + dir + "\n📅 Para el: " + fec.split("-").reverse().join("/") + ($("hor").value ? " a las " + $("hor").value : "");
+      if ($("obs").value.trim()) m += "\n📝 Comentarios: " + $("obs").value.trim();
+      m += "\n💳 Método de pago: " + pago;
       $("wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(m); window.lastMsg = m; $("cpok").textContent = "";
       $("thx").hidden = false; fall();
     });
